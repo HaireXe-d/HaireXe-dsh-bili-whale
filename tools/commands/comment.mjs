@@ -163,6 +163,22 @@ if (SHARE) {
   }
 }
 
+// 2026-12-15 · 鱼八股检查（学了「像人类一样评论」那一课）：
+//   模板话、盖章句、万能夸句一眼就能看出是 AI 写的 → 撞上就提醒；
+//   --go 默认拦下重说，真要硬发加 --allow-yubagu；--dry 只提醒不拦。
+try {
+  const { checkYubagu } = await import('../../lib/yubagu.js')
+  const yb = checkYubagu(String(message ?? ''))
+  if (!yb.ok) {
+    console.log('[鱼八股] 撞上了：' + yb.hits.map((h) => (h.level === 'hard' ? '✗' : '?') + h.text).join('、'))
+    console.log('  先有反应，再说原因；删了这句，对方会少知道什么？不会，那就删了重说。')
+    if (go && !args.has('allow-yubagu')) {
+      console.error('  --go 被拦下：把鱼八股重说一遍再来（真要硬发加 --allow-yubagu）')
+      process.exit(2)
+    }
+  }
+} catch { /* 检查不到不影响发评论 */ }
+
 // "同一个人只回一条"（可选 · 2026-10-17 加）：只在二级回复（--root + --parent）时生效。
 // 用在"只回直接回她的人"那条流程里 → 同一个人 30 天内不会被回第二次（防拉锯、防被当聊天机器人）。
 // 放在入口处（--dry 也会跑），这样"能不能回"在发之前就能知道。

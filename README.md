@@ -586,3 +586,12 @@ rotating  = 没有待确认请求 && overdue
 
 如果你想用原版，请去 [Alterssss/dsh-bili-whale](https://github.com/Alterssss/dsh-bili-whale)。
 与 B 站、DeepSeek 官方均无隶属关系。
+
+---
+
+## 2026-12-15 · 人味 + 梗百科 + 鱼八股（通用更新）
+
+参考社区插件和「第七课：像人类一样评论」的做法（没有照搬实现）：
+- **人味**（灵感来自 MX3a48c5/dsh-fish-tone，MIT）：可选。私信发出前给文字行轻轻挂个语气词（啊/啦/嘛/呢），只加不删、不碰数字 / 路径 / 代码。默认关着（`tone.enabled` / `tone.strength`）。
+- **梗百科**（灵感来自 thawline/dsh-memewiki，MIT）：问「XX 是什么梗 / 啥意思」时，先查本地词库把词条附进投递。自带几十条常见热梗；本机装了 dsh-memewiki 的话自动借它的完整词库（只读）。查不到会提醒别硬编。`meme.enabled` 可关。
+- **鱼八股**（`lib/yubagu.js`）：查一眼就能看出是 AI 写的模板话——「这条我认」「我记下了」「本鱼最喜欢的一句话」，万能夸句「本视频节奏紧凑」「干货满满」「值得一看」，报家门、「不是…而是…」等。`comment --go` 撞上默认拦下（`--allow-yubagu` 可硬发）；分享 / 回评的提示里也加了「先有反应，再说原因」。
